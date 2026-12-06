@@ -1,6 +1,5 @@
 import { rawQ } from "@/lib/db";
 import { CHANNELS, CHANNEL_KEYS } from "@/lib/channels";
-import { DEFAULT_POLICY } from "@/lib/guard";
 
 /*
  * Starting content, taken from the company repository (wangchen0802/simr-internal):
@@ -105,7 +104,6 @@ export async function seed() {
     autopilot: "dry_run",
     paused: "0",
     cooloff_minutes: "120",
-    policy: JSON.stringify(DEFAULT_POLICY),
     voice: DEFAULT_VOICE,
     positioning: DEFAULT_POSITIONING,
     not_yet: DEFAULT_NOT_YET,

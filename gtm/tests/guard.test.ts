@@ -113,3 +113,21 @@ test("slots: next free slot respects zone, cap and gap", () => {
   assert.equal(nextSlot(from, free, [])?.toISOString(), from.toISOString());
   assert.equal(nextSlot(from, free, [new Date("2026-12-07T09:00:00Z")])?.toISOString(), "2026-12-07T12:00:00.000Z");
 });
+
+test("OAuth 1.0a signature matches X's documented example", async () => {
+  const { oauth1Header } = await import("../lib/oauth");
+  // https://developer.x.com/en/docs/authentication/oauth-1-0a/creating-a-signature (body params moved to the query).
+  const h = oauth1Header(
+    "POST",
+    "https://api.twitter.com/1.1/statuses/update.json?include_entities=true&status=" + encodeURIComponent("Hello Ladies + Gentlemen, a signed OAuth request!"),
+    { key: "xvz1evFS4wEEPTGEFPHBog", secret: "kAcSOqF21Fu85e7zjz7ZN2U4ZRhfV3WpwPAoE3Z7kBw", token: "370773112-GmHxMAgYyLbNEtIKZeRNFsMKPR9EyMZeS9weJAEb", tokenSecret: "LswwdoUaIvS8ltyTt5jkRh4J50vUPVVHtR2YPi5kE" },
+    "kYjzVBB8Y0ZFabxSWbWovY3uYSQ2pTgmZeNu2VS4cg",
+    "1318622958",
+  );
+  assert.match(h, /oauth_signature="hCtSmYh%2BiHYCEqBWrE7C7hYmtUk%3D"/);
+});
+
+test("LinkedIn little-text escaping", async () => {
+  const { linkedinEscape } = await import("../lib/linkedin");
+  assert.equal(linkedinEscape("Evals (and #harness) @ scale_up"), "Evals \\(and \\#harness\\) \\@ scale\\_up");
+});

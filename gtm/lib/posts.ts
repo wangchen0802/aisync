@@ -1,5 +1,5 @@
 import "server-only";
-import { CHANNELS, isChannel, KINDS, type ChannelKey } from "@/lib/channels";
+import { CHANNELS, isChannel, KINDS, STATUS, type ChannelKey } from "@/lib/channels";
 import { getSetting, logEvent, one, q } from "@/lib/db";
 import { checkDraft, DEFAULT_POLICY, hasBlock, type Finding, type GuardFact, type GuardPolicy, type GuardResult } from "@/lib/guard";
 import { notifyQuiet } from "@/lib/notify";
@@ -112,7 +112,7 @@ export async function submit(id: number, actor: string): Promise<PostRow> {
      where id = $1 returning *`,
     [id, status, r.risk, JSON.stringify(r.findings), r.reasons, ai ? JSON.stringify(ai) : null, at?.toISOString() ?? null],
   );
-  await logEvent(id, actor, "checked", `${status} · ${r.risk === "low" ? "低风险" : "需人工"}${r.findings.length ? ` · ${r.findings.length} 个问题` : ""}`);
+  await logEvent(id, actor, "checked", `${STATUS[status]?.label ?? status} · ${r.risk === "low" ? "低风险" : "需人工"}${r.findings.length ? ` · ${r.findings.length} 个问题` : ""}`);
   if (status === "auto" && at) {
     const meta = CHANNELS[p.channel as ChannelKey];
     await notifyQuiet(

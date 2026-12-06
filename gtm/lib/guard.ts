@@ -39,12 +39,13 @@ export const DEFAULT_POLICY: GuardPolicy = {
   // Names that must never appear in public text (suppliers, buyers, people). Filled in by the team in Settings.
   confidential: [],
   allowedDomains: ["simreal.ai", "github.com/wangchen0802/simr"],
-  allowedNumbers: [],
+  // "the recorded answer scores 1, doing nothing scores 0" is how we describe every check.
+  allowedNumbers: ["0", "1"],
   // Topics where a wrong sentence costs money, trust or legal exposure: always a person.
   sensitive: [
     "price", "pricing", "per seat", "discount", "funding", "raised", "valuation", "investors", "lawsuit", "legal", "gdpr", "hipaa", "soc 2", "soc2",
-    "iso 27001", "compliant", "compliance", "guarantee", "guaranteed", "contract", "exclusive",
-    "价格", "报价", "折扣", "融资", "估值", "投资人", "合同", "独家", "保证", "合规", "收入", "月入", "日结",
+    "iso 27001", "compliant", "compliance", "guarantee", "guaranteed", "exclusive", "signed with",
+    "价格", "报价", "折扣", "融资", "估值", "投资人", "签约", "独家", "保证", "合规", "收入", "月入", "日结",
   ],
   // We have no paying customer yet (simr-internal board, 2026-12). Any customer claim needs a person.
   customerClaims: [

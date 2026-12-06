@@ -29,6 +29,8 @@
 
 > **同一个仓库里还有「需求雷达」**（`radar/`）：监控 AI 实验室对训练数据和 RL 环境的需求（数据商 / 实验室招聘页、X、Reddit、HN、论文、新闻），独立部署。见 [radar/README.md](radar/README.md)。
 
+> **还有「GTM 控制台」**（`gtm/`）：agent 原生的 GTM。Agent 选题、按渠道写稿（X、LinkedIn、小红书、公众号、即刻、Newsletter、冷邮件），审稿闸只放行数字来自事实库、不点名、不夸张的低风险稿件，自动发出；其余等人批准。独立部署，见 [gtm/README.md](gtm/README.md)。
+
 技术栈：Next.js 15（App Router）· Auth.js · Postgres（Neon）· Claude API · 可直接部署到 Vercel。
 
 ---

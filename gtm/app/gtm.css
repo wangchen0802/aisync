@@ -52,9 +52,12 @@
 .stat small { color: var(--muted); font-size: 12px; }
 .stat b { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
-.setup li { margin: 6px 0; }
-.setup .okc { color: var(--green); }
-.setup .noc { color: var(--faint); }
+.checklist { margin: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.checklist li { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: var(--ink-2); }
+.checklist li > span:first-child { margin-top: 2px; }
+.checklist .okc { color: var(--green); }
+.checklist .noc { color: var(--faint); }
+.tp { display: inline-flex; align-items: center; font-size: 11.5px; color: var(--ink-2); background: var(--subtle); border: 1px solid var(--line); border-radius: 5px; padding: 0 6px; line-height: 18px; white-space: nowrap; }
 .form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
 @media (max-width: 900px) {
   .ed, .grid2 { grid-template-columns: 1fr; }
