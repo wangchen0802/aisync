@@ -49,7 +49,7 @@
    | `DATABASE_URL` | ✅ | Postgres |
    | `AUTH_SECRET` | ✅ | `openssl rand -base64 32` |
    | `TEAM_PASSCODE` 或 `AUTH_GOOGLE_ID` / `AUTH_GOOGLE_SECRET` | ✅ 至少一种 | 登录方式。Google 回调地址 `https://<域名>/api/auth/callback/google` |
-   | `ALLOWED_EMAIL_DOMAINS` | 建议 | 例如 `simreal.ai` |
+   | `ALLOWED_EMAIL_DOMAINS` | 建议 | 例如 `simreal.co` |
    | `CRON_SECRET` | 建议 | 开启定时抓取和周报 |
    | `X_BEARER_TOKEN` | 可选 | X 搜索（developer.x.com） |
    | `REDDIT_CLIENT_ID` / `REDDIT_CLIENT_SECRET` | 建议 | reddit.com/prefs/apps 建一个 **script** 类型的 app。Reddit 经常拒绝云服务器的匿名请求 |

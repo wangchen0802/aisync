@@ -50,7 +50,7 @@
    | `TEAM_PASSCODE` | 可选 | 团队口令登录，零配置 |
    | `AUTH_GOOGLE_ID` / `AUTH_GOOGLE_SECRET` | 登录方式二选一 | Google 登录（推荐，配置方法见下） |
    | `AUTH_GITHUB_ID` / `AUTH_GITHUB_SECRET` | 可选 | GitHub 登录 |
-   | `ALLOWED_EMAIL_DOMAINS` | 建议 | 例如 `simreal.ai`，这个域名的邮箱用 Google / GitHub 登录时不需要邀请 |
+   | `ALLOWED_EMAIL_DOMAINS` | 建议 | 例如 `simreal.co`，这个域名的邮箱用 Google / GitHub 登录时不需要邀请 |
    | `ANTHROPIC_API_KEY` | 不需要 | 可选。配了之后服务器会直接提炼粘贴 / 插件同步的对话、写邮件草稿。不配时这些由每个人自己的 ChatGPT / Claude 订阅完成 |
    | `ANTHROPIC_MODEL` | 可选 | 默认 `claude-opus-5` |
    | `CRON_SECRET` | 建议 | 开启定时任务：工作日 9:00 私信每人今天的 DDL 和待确认（周一加发本周目标），18:00 群里推每日简报 |
